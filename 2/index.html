@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<meta charset="utf-8"/>
+<script src="https://www.geogebra.org/apps/deployggb.js"></script>
+
+</head>
+<body>
+<div id="ggbApplet"></div>
+
+<script>
+var parameters = {
+"id": "ggbApplet",
+"width":2088,
+"height":1078,
+"showMenuBar":true,
+"showAlgebraInput":true,
+"showToolBar":true,
+"customToolBar":"0 73 62 | 1 501 67 , 5 19 , 72 75 76 | 2 15 45 , 18 65 , 7 37 | 4 3 8 9 , 13 44 , 58 , 47 | 16 51 64 , 70 | 10 34 53 11 , 24  20 22 , 21 23 | 55 56 57 , 12 | 36 46 , 38 49  50 , 71  14  68 | 30 29 54 32 31 33 | 25 17 26 60 52 61 | 40 41 42 , 27 28 35 , 6",
+"showToolBarHelp":true,
+"showResetIcon":false,
+"enableLabelDrags":false,
+"enableShiftDragZoom":true,
+"enableRightClick":false,
+"errorDialogsActive":false,
+"useBrowserForJS":false,
+"allowStyleBar":false,
+"preventFocus":false,
+"showZoomButtons":true,
+"capturingThreshold":3,
+// add code here to run when the applet starts
+"appletOnLoad":function(api){ /* api.evalCommand('Segment((1,2),(3,4))');*/ },
+"showFullscreenButton":true,
+"scale":1,
+"disableAutoScale":false,
+"allowUpscale":false,
+"clickToLoad":false,
+"appName":"classic",
+"buttonRounding":0.7,
+"buttonShadows":false,
+"language":"en",
+// use this instead of ggbBase64 to load a material from geogebra.org
+// "material_id":"RHYH3UQ8",
+// use this instead of ggbBase64 to load a .ggb file
+// "filename":"myfile.ggb",
+"ggbBase64":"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",
+};
+// is3D=is 3D applet using 3D view, AV=Algebra View, SV=Spreadsheet View, CV=CAS View, EV2=Graphics View 2, CP=Construction Protocol, PC=Probability Calculator DA=Data Analysis, FI=Function Inspector, macro=Macros
+var views = {'is3D': 0,'AV': 1,'SV': 0,'CV': 0,'EV2': 0,'CP': 0,'PC': 0,'DA': 0,'FI': 0,'macro': 0};
+var applet = new GGBApplet(parameters, '5.0', views);
+window.onload = function() {applet.inject('ggbApplet')};
+applet.setPreviewImage('data:image/gif;base64,R0lGODlhAQABAAAAADs=','https://www.geogebra.org/images/GeoGebra_loading.png','https://www.geogebra.org/images/applet_play.png');
+</script>
+</body>
+</html>

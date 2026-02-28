@@ -1,0 +1,98 @@
+/* --- Base Reset & Typography --- */
+body {
+  margin: 0;
+  padding: 20px;
+  background-color: #f8fafc; /* Soft slate background */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #1e293b;
+  display: flex;
+  justify-content: center;
+}
+
+#app-container {
+  max-width: 1000px;
+  width: 100%;
+}
+
+/* --- Header Section --- */
+header {
+  margin-bottom: 24px;
+}
+
+header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.025em;
+  color: #0f172a;
+}
+
+header p {
+  font-size: 0.95rem;
+  color: #64748b;
+  margin: 0;
+}
+
+/* --- Control Buttons --- */
+#controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+/* Primary "Next" Button */
+#next-btn {
+  background-color: #6366f1; /* Indigo */
+  color: white;
+  border: none;
+  box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.2), 0 2px 4px -2px rgba(99, 102, 241, 0.1);
+}
+
+#next-btn:hover {
+  background-color: #4f46e5;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+}
+
+#next-btn:active {
+  transform: translateY(0);
+}
+
+/* Secondary "Reset" Button */
+#reset-btn {
+  background-color: white;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+#reset-btn:hover {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+/* --- Canvas Container --- */
+#canvas-container {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  /* Ensures the canvas doesn't create scrollbars */
+  line-height: 0; 
+}
+
+canvas {
+  max-width: 100%;
+  height: auto !important;
+}
