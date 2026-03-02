@@ -62,29 +62,41 @@ function draw() {
 
   let totalRows = rows + 1;
 
+  // i represents the original row in Pascal's triangle
+  // j represents the position within that row
   for (let i = 0; i < totalRows; i++) {
     for (let j = 0; j < totalRows; j++) {
 
       let value;
       let alpha = 255;
 
+      // Logic for values based on current matrix structure
       if (i === 0) {
         value = (-1) ** j;
         alpha = 255 * topProgress;
-      }
-      else if (j <= i - 1) {
+      } else if (j <= i - 1) {
         value = binomial(i - 1, j);
-      }
-      else {
+      } else {
         value = 0;
         alpha = 255 * zeroProgress;
       }
 
-      let triangleX = width / 2 + (j - (i - 1) / 2) * cellSize;
-      let squareX = width / 2 + (j - totalRows / 2) * cellSize;
+      /* --- COORDINATE TRANSFORMATION --- */
 
+      // 1. Initial State: Sideways Triangle (Peak at Left)
+      // We swap X and Y logic.
+      // X depends on the row depth (i), Y depends on the position in row (j)
+      let triangleX = 150 + i * cellSize;
+      let triangleY = height / 2 + (j - (i - 1) / 2) * cellSize;
+
+      // 2. Target State: Square Matrix (Pascal 1s at the Top)
+      // Here, the 'i' (row index) becomes the column, and 'j' becomes the row.
+      let squareX = 150 + i * cellSize;
+      let squareY = 150 + j * cellSize;
+
+      // Lerp between the sideways triangle and the top-aligned matrix
       let x = lerp(triangleX, squareX, moveProgress);
-      let y = 140 + i * cellSize;
+      let y = lerp(triangleY, squareY, moveProgress);
 
       fill(20, 30, 60, alpha);
       text(value, x, y);
@@ -101,7 +113,7 @@ function finishStage() {
 function updateButtonLabel() {
   if (stage === 0) nextBtn.html("Move Triangle");
   else if (stage === 1) nextBtn.html("Add Zeros");
-  else if (stage === 2) nextBtn.html("Add Top Row");
+  else if (stage === 2) nextBtn.html("Extrapolate");
   else nextBtn.html("Complete");
 }
 
@@ -116,8 +128,6 @@ function binomial(n, k) {
   }
   return result;
 }
-
-/* ---------- Button Styling ---------- */
 
 function stylePrimary(btn) {
   btn.style("padding", "10px 18px");
