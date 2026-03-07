@@ -98,7 +98,17 @@ function draw() {
       let x = lerp(triangleX, squareX, moveProgress);
       let y = lerp(triangleY, squareY, moveProgress);
 
-      fill(20, 30, 60, alpha);
+      if (i === 0) {
+        // Extrapolated row styling
+        textStyle(BOLD);
+        textSize(20);
+        fill(200, 40, 40, alpha);  // strong highlight color
+      } else {
+        textStyle(NORMAL);
+        textSize(14);
+        fill(20, 30, 60, alpha);
+      }
+
       text(value, x, y);
     }
   }
